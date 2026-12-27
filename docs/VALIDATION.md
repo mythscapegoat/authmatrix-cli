@@ -26,7 +26,7 @@ original October 25 milestone.
 
 ## Hosted verification
 
-[GitHub Actions run 40226220327](https://github.com/ahmetburaki/authmatrix-cli/actions/runs/40226220327)
+[GitHub Actions run 40226220327](https://github.com/mythscapegoat/authmatrix-cli/actions/runs/40226220327)
 passed all four jobs on Python 3.11, 3.12, 3.13 and 3.14 for commit
 `2e6b358b4c655925b197e2cb5f20cf4f2bb6162e`. Each job installed the package,
 ran all 16 tests and validated the example matrix using the installed CLI.
@@ -36,8 +36,8 @@ ran all 16 tests and validated the example matrix using the installed CLI.
 - Verification uses only the synthetic loopback API; no external APIs were contacted.
 - Exact HTTP status expectations do not detect data leaks hidden in 200 responses.
 - No signed evidence, endpoint discovery, mutations or whole-run deadline yet.
-- Repository `ahmetburaki/authmatrix-cli` created with two milestones and three issues.
-  License remains unselected.
+- Repository `mythscapegoat/authmatrix-cli` created with two milestones and three issues.
+  The project subsequently adopted the MIT license.
 
 This is a tested local
 MVP, not a published release or a claim of comprehensive API security coverage.

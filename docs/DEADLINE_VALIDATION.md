@@ -44,10 +44,10 @@ TLS key material rather than committing it.
 
 ## Hosted checks
 
-[All eight PR jobs passed](https://github.com/ahmetburaki/authmatrix-cli/actions/runs/41235021810)
+[All eight PR jobs passed](https://github.com/mythscapegoat/authmatrix-cli/actions/runs/41235021810)
 on Ubuntu and Windows using Python 3.11, 3.12, 3.13 and 3.14 for runtime revision
 `64a3836953275b9492565e721171b154b4bfff3d`. The
-[push run](https://github.com/ahmetburaki/authmatrix-cli/actions/runs/41235018059)
+[push run](https://github.com/mythscapegoat/authmatrix-cli/actions/runs/41235018059)
 also passed. Each job installs the package, runs all 53 tests and validates all
 three matrices.
 

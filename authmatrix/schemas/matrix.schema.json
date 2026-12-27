@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://raw.githubusercontent.com/ahmetburaki/authmatrix-cli/main/authmatrix/schemas/matrix.schema.json",
+  "$id": "https://raw.githubusercontent.com/mythscapegoat/authmatrix-cli/main/authmatrix/schemas/matrix.schema.json",
   "title": "AuthMatrix matrices versions 1 and 2",
   "description": "Structural contract only. Runtime validation enforces literal-IP scope or a canonical HTTPS staging hostname with a private/loopback pin, unique IDs, actor references and strict numeric representation.",
   "type": "object",

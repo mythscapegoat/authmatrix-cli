@@ -8,7 +8,7 @@ created by this work. See [the release procedure](RELEASING.md).
 
 PR #9 merged into main at `34849b478e0037354a5e05a372b756454559c91d`.
 Its file tree matched the reviewed feature head exactly, and
-[main CI](https://github.com/ahmetburaki/authmatrix-cli/actions/runs/41524941916)
+[main CI](https://github.com/mythscapegoat/authmatrix-cli/actions/runs/41524941916)
 passed all eight Ubuntu/Windows Python 3.11–3.14 runtime jobs.
 
 ## Local candidate checks
@@ -35,7 +35,7 @@ passed all eight Ubuntu/Windows Python 3.11–3.14 runtime jobs.
 
 ## Hosted candidate checks
 
-The [first candidate run](https://github.com/ahmetburaki/authmatrix-cli/actions/runs/41528142585)
+The [first candidate run](https://github.com/mythscapegoat/authmatrix-cli/actions/runs/41528142585)
 passed all eight runtime jobs plus both Ubuntu/Windows Python 3.14 distribution
 jobs for candidate head `977aaffc82195f1d3e88a1183e74ab938fa629a3`. GitGuardian
 also passed. Both uploaded candidates were downloaded and their checksums, MIT
@@ -48,5 +48,5 @@ built from its approved main/tag revision as described in the procedure.
 Each distribution job rebuilds/installs from the sdist, runs the full suite from
 it and uploads candidate files plus hashes/build information for seven days.
 Uploads are CI artifacts, not published releases; permission remains contents-read.
-See [PR #10 checks](https://github.com/ahmetburaki/authmatrix-cli/pull/10/checks)
+See [PR #10 checks](https://github.com/mythscapegoat/authmatrix-cli/pull/10/checks)
 for the current workflow result after the clean-revision and ignore-rule followup.

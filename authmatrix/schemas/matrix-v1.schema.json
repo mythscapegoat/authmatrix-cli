@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://raw.githubusercontent.com/ahmetburaki/authmatrix-cli/main/authmatrix/schemas/matrix-v1.schema.json",
+  "$id": "https://raw.githubusercontent.com/mythscapegoat/authmatrix-cli/main/authmatrix/schemas/matrix-v1.schema.json",
   "title": "AuthMatrix matrix version 1",
   "description": "Structural contract only. Use authmatrix validate for target scope, unique IDs, actor references and strict numeric representation.",
   "type": "object",

@@ -1,16 +1,9 @@
 # AuthMatrix CLI
 
 A dependency-free Python CLI for explicit API authorization regression checks on
-owned local and private staging APIs. AuthMatrix CLI is a standalone project
-with its own package, command-line interface and release workflow. The name is
-provisional.
-
-The [latest stable release is v0.1.0](https://github.com/ahmetburaki/authmatrix-cli/releases/tag/v0.1.0).
-The source checkout tracks 0.2.0.dev0, including offline JUnit reporting.
-
-The JSON assertion, tenant/role, deadline and schema features are integrated into
-`main`; see [integration acceptance](docs/INTEGRATION.md). Current CI covers all
-eight Ubuntu/Windows Python 3.11–3.14 combinations; see [CI checks](docs/CI.md).
+owned local and private staging APIs. Version 0.2.0 adds offline JUnit XML export
+and supports reading larger evidence files. See the [changelog](CHANGELOG.md)
+and [GitHub releases](https://github.com/mythscapegoat/authmatrix-cli/releases).
 
 Define actor/resource expectations, detect a mismatch, apply your API fix, rerun
 and compare evidence. The MVP supports GET/HEAD, exact expected status codes
@@ -19,8 +12,7 @@ It does not discover endpoints or prove the absence of authorization bugs.
 
 ## Quick start (Python 3.11+)
 
-From the repository root, use a Python 3.11+ interpreter. On this development
-machine that is `python3.14`; replace `python3` below if your default is older.
+Run these commands from the repository root with Python 3.11 or later.
 
 ```sh
 python3 -m venv .venv
@@ -128,6 +120,14 @@ fault modes demonstrate which cases fail, with positive controls for every denia
   automatic endpoint enumeration takes place.
 
 ## Evidence and exit codes
+
+Create the output directory before running checks. AuthMatrix exclusively
+creates the evidence file before sending requests. If creation fails, the run
+stops immediately. Wait for the command to finish before reading the report.
+A process killed during a run may leave an incomplete file.
+
+Matrix files are limited to 1,000,000 bytes. Each evidence file read by
+`compare` or `junit` can be up to 4,000,000 bytes, including indentation.
 
 Evidence records only schema version, UTC time, matrix SHA-256, generic actor/case
 IDs, expected and actual statuses, outcomes and generic error codes. JSON-asserted

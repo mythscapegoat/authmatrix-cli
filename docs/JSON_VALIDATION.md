@@ -26,11 +26,11 @@ contract consistent across supported versions.
 
 ## Hosted checks
 
-[GitHub Actions run 40496945126](https://github.com/ahmetburaki/authmatrix-cli/actions/runs/40496945126)
+[GitHub Actions run 40496945126](https://github.com/mythscapegoat/authmatrix-cli/actions/runs/40496945126)
 passed all four Python 3.11–3.14 jobs for implementation/documentation commit
 `6554aa72a7d4cac36a58cb100bc071e7ffe2b6a0`. Each job installed the package, ran
 all 30 tests and validated both example matrices with the installed CLI.
-The feature merged via [PR #4](https://github.com/ahmetburaki/authmatrix-cli/pull/4) on October 31.
+The feature merged via [PR #4](https://github.com/mythscapegoat/authmatrix-cli/pull/4) on October 31.
 
 ## Limits
 

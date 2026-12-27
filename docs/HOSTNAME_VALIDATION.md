@@ -5,7 +5,7 @@ and HTTP hostname. Its transport bypasses DNS helpers and snapshots configuratio
 before execution. Version-1 IP matrices and schema-3 evidence remain supported.
 This branch builds on merged PR #8; its main revision
 `778500cfb1480c1961cf5fa89c79b7d8e8884b11` passed all eight
-[post-merge CI jobs](https://github.com/ahmetburaki/authmatrix-cli/actions/runs/41339041263).
+[post-merge CI jobs](https://github.com/mythscapegoat/authmatrix-cli/actions/runs/41339041263).
 
 ## Local checks
 
@@ -47,10 +47,10 @@ in a fabricated proxy URL used only by the no-proxy test. It had no associated
 account or service. The fixture now uses a credential-free documentation address,
 preserving the proxy-isolation check without hardcoded credential syntax.
 The unmerged PR history was replaced after creating a local backup; secret checks
-remain enabled. [All eight cleaned-history CI jobs passed](https://github.com/ahmetburaki/authmatrix-cli/actions/runs/41341122914)
+remain enabled. [All eight cleaned-history CI jobs passed](https://github.com/mythscapegoat/authmatrix-cli/actions/runs/41341122914)
 for implementation revision `1d6167aa864c323be2fb384ccdb844a18ac77e0b`, running
 all 79 tests and four matrix validations on Ubuntu/Windows Python 3.11–3.14.
-GitGuardian also passed. [PR #9](https://github.com/ahmetburaki/authmatrix-cli/pull/9)
+GitGuardian also passed. [PR #9](https://github.com/mythscapegoat/authmatrix-cli/pull/9)
 targets main directly and is ready for review.
 
 ## Commands
