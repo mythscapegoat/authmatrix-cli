@@ -9,7 +9,7 @@ description = "Local and staging API authorization regression evidence"
 readme = "README.md"
 license = "MIT"
 license-files = ["LICENSE"]
-authors = [{name = "ahmetburaki"}]
+authors = [{name = "mythscapegoat"}]
 requires-python = ">=3.11"
 dependencies = []
 
@@ -17,9 +17,9 @@ dependencies = []
 test = ["jsonschema==4.26.0"]
 
 [project.urls]
-Repository = "https://github.com/ahmetburaki/authmatrix-cli"
-Issues = "https://github.com/ahmetburaki/authmatrix-cli/issues"
-Documentation = "https://github.com/ahmetburaki/authmatrix-cli/tree/main/docs"
+Repository = "https://github.com/mythscapegoat/authmatrix-cli"
+Issues = "https://github.com/mythscapegoat/authmatrix-cli/issues"
+Documentation = "https://github.com/mythscapegoat/authmatrix-cli/tree/main/docs"
 
 [project.scripts]
 authmatrix = "authmatrix.cli:main"

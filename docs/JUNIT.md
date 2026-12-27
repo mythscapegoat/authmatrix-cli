@@ -1,8 +1,8 @@
 # Offline JUnit reporting
 
-The development branch adds `authmatrix junit` for CI test-result reports.
-Install the current source checkout to use it. The stable v0.1.0 release predates
-this command.
+AuthMatrix CLI 0.2.0 adds `authmatrix junit` for CI test-result reports.
+The evidence input can be up to 4,000,000 bytes. The source matrix limit is
+1,000,000 bytes.
 
 From the repository root, export a completed run against its original matrix.
 Use the [local quick start](../README.md#reproduce-a-failure-and-validate-a-fix)

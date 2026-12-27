@@ -1,6 +1,6 @@
 # Repository status and work tracking
 
-Repository: [ahmetburaki/authmatrix-cli](https://github.com/ahmetburaki/authmatrix-cli)
+Repository: [mythscapegoat/authmatrix-cli](https://github.com/mythscapegoat/authmatrix-cli)
 Default branch: `main`.
 
 PRs #4–#7 were merged into main in dependency order on October 31, 2026. The
@@ -9,10 +9,10 @@ combined tree passed all 63 tests locally and all eight Ubuntu/Windows Python
 
 | Work | Integrated PR | Tracking status |
 | --- | --- | --- |
-| Bounded JSON assertions | [#4](https://github.com/ahmetburaki/authmatrix-cli/pull/4) | [Issue #1](https://github.com/ahmetburaki/authmatrix-cli/issues/1) closed |
-| Tenant, role and ownership coverage | [#5](https://github.com/ahmetburaki/authmatrix-cli/pull/5) | [Issue #2](https://github.com/ahmetburaki/authmatrix-cli/issues/2) closed |
-| Request/run deadlines | [#6](https://github.com/ahmetburaki/authmatrix-cli/pull/6) | [Issue #3](https://github.com/ahmetburaki/authmatrix-cli/issues/3) closed |
-| Offline JSON Schema contracts | [#7](https://github.com/ahmetburaki/authmatrix-cli/pull/7) | Implemented on main |
+| Bounded JSON assertions | [#4](https://github.com/mythscapegoat/authmatrix-cli/pull/4) | [Issue #1](https://github.com/mythscapegoat/authmatrix-cli/issues/1) closed |
+| Tenant, role and ownership coverage | [#5](https://github.com/mythscapegoat/authmatrix-cli/pull/5) | [Issue #2](https://github.com/mythscapegoat/authmatrix-cli/issues/2) closed |
+| Request/run deadlines | [#6](https://github.com/mythscapegoat/authmatrix-cli/pull/6) | [Issue #3](https://github.com/mythscapegoat/authmatrix-cli/issues/3) closed |
+| Offline JSON Schema contracts | [#7](https://github.com/mythscapegoat/authmatrix-cli/pull/7) | Implemented on main |
 
 PR #8 integrated CI/documentation maintenance on November 1. PR #9 integrated
 pinned hostname staging support on November 3; all 79 tests passed in main CI.
@@ -25,12 +25,13 @@ release.
 
 PRs #10–#12 integrated MIT licensing, package checks, portable checksum manifests
 and final release notes. The first release,
-[v0.1.0](https://github.com/ahmetburaki/authmatrix-cli/releases/tag/v0.1.0), was
+[v0.1.0](https://github.com/mythscapegoat/authmatrix-cli/releases/tag/v0.1.0), was
 published on November 4, 2026 after all ten main and tag CI jobs passed.
 
-M3 tracks CI-ready reporting. [Issue #13](https://github.com/ahmetburaki/authmatrix-cli/issues/13)
+M3 is complete and closed. [Issue #13](https://github.com/mythscapegoat/authmatrix-cli/issues/13)
 adds offline JUnit export with shared evidence-to-matrix validation and
 installed-package checks. It closed when
-[PR #14](https://github.com/ahmetburaki/authmatrix-cli/pull/14) merged on November 6.
-[Issue #15](https://github.com/ahmetburaki/authmatrix-cli/issues/15) tracks the
-hosted GitHub Actions report summary and artifact acceptance.
+[PR #14](https://github.com/mythscapegoat/authmatrix-cli/pull/14) merged on November 6.
+[Issue #15](https://github.com/mythscapegoat/authmatrix-cli/issues/15) closed when
+[PR #16](https://github.com/mythscapegoat/authmatrix-cli/pull/16) integrated the
+GitHub Actions summary and artifact checks.

@@ -1,8 +1,8 @@
 """CLI with stable exit codes and secret-free error messages."""
 import argparse
+from contextlib import contextmanager
 import json
 import os
-from pathlib import Path
 
 from .core import ConfigError, compare, run, validate
 from .json_checks import strict_json
@@ -12,18 +12,43 @@ from .junit import junit_xml
 from . import __version__
 
 
-def load(path):
-    if Path(path).stat().st_size > 1_000_000:
-        raise ConfigError("Input exceeds 1 MB")
-    return strict_json(Path(path).read_text(encoding="utf-8"))
+MATRIX_LIMIT = 1_000_000
+# 200 cases with 500 statuses and 32 assertion results each fit with indentation.
+EVIDENCE_LIMIT = 4_000_000
+
+
+def load(path, limit=MATRIX_LIMIT):
+    with open(path, "rb") as source:
+        data = source.read(limit + 1)
+    if len(data) > limit:
+        raise ConfigError("Input exceeds the size limit")
+    return strict_json(data.decode("utf-8"))
+
+
+@contextmanager
+def private_output(path):
+    # Reserve the final name before dispatch, including across concurrent runs.
+    fd = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
+    identity = os.fstat(fd)
+    try:
+        with os.fdopen(fd, "wb") as out:
+            yield out
+    except BaseException:
+        try:
+            if os.path.samestat(identity, os.lstat(path)):
+                os.unlink(path)
+        except FileNotFoundError:
+            pass
+        raise
+
+
+def write_report(out, report):
+    out.write((json.dumps(report, indent=2) + "\n").encode("utf-8"))
 
 
 def save(path, report):
-    # Exclusive creation prevents destroying earlier evidence; owner-only permissions.
-    fd = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
-    with os.fdopen(fd, "w", encoding="utf-8") as out:
-        json.dump(report, out, indent=2)
-        out.write("\n")
+    with private_output(path) as out:
+        write_report(out, report)
 
 
 def main(argv=None):
@@ -61,10 +86,9 @@ def main(argv=None):
             print("Matrix valid (no requests sent)")
             return 0
         if args.command == "junit":
-            report = load(args.evidence)
+            report = load(args.evidence, EVIDENCE_LIMIT)
             document = junit_xml(report, load(args.matrix))
-            fd = os.open(args.output, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
-            with os.fdopen(fd, "wb") as out:
+            with private_output(args.output) as out:
                 out.write(document)
             counts = {state: sum(c["outcome"] == state for c in report["cases"])
                       for state in ("pass", "fail", "error")}
@@ -73,16 +97,17 @@ def main(argv=None):
         if args.command == "run":
             if not args.authorized:
                 raise ConfigError("Explicit --authorized confirmation is required")
-            if Path(args.output).exists():
-                raise ConfigError("Output already exists; choose a new evidence path")
-            report = run(load(args.matrix), request_timeout=args.request_timeout,
-                         run_timeout=args.run_timeout, ca_file=args.ca_file)
-            save(args.output, report)
+            matrix = load(args.matrix)
+            with private_output(args.output) as out:
+                report = run(matrix, request_timeout=args.request_timeout,
+                             run_timeout=args.run_timeout, ca_file=args.ca_file)
+                write_report(out, report)
             counts = {state: sum(c["outcome"] == state for c in report["cases"])
                       for state in ("pass", "fail", "error")}
             print(json.dumps(counts))
             return 2 if counts["error"] else 1 if counts["fail"] else 0
-        result = compare(load(args.before), load(args.after), load(args.matrix))
+        result = compare(load(args.before, EVIDENCE_LIMIT), load(args.after, EVIDENCE_LIMIT),
+                         load(args.matrix))
         print(json.dumps(result))
         return 0 if result["proof_of_fix"] else 1
     except (ConfigError, OSError, ValueError, TypeError, KeyError, AttributeError, RecursionError):

@@ -32,10 +32,10 @@ external API is used for tests. No real-system evidence or TLS keys are committe
 
 ## Hosted verification
 
-[All eight PR jobs passed](https://github.com/ahmetburaki/authmatrix-cli/actions/runs/41236462148)
+[All eight PR jobs passed](https://github.com/mythscapegoat/authmatrix-cli/actions/runs/41236462148)
 on Ubuntu and Windows with Python 3.11, 3.12, 3.13 and 3.14 for implementation
 revision `6850aa0dbfe72118dbbd534c6c5bcd33c9715277`. The
-[push run](https://github.com/ahmetburaki/authmatrix-cli/actions/runs/41236431526)
+[push run](https://github.com/mythscapegoat/authmatrix-cli/actions/runs/41236431526)
 also passed. Each job first installs the base package and checks schema exports
 with optional validator imports blocked, then installs test extras, runs all 63
 tests and validates all three example matrices.
@@ -55,6 +55,6 @@ authmatrix validate examples/tenant-matrix.json
 git diff --check
 ```
 
-[PR #7](https://github.com/ahmetburaki/authmatrix-cli/pull/7) merged into main on
+[PR #7](https://github.com/mythscapegoat/authmatrix-cli/pull/7) merged into main on
 October 31 after PRs #4–#6. The [combined-main acceptance](INTEGRATION.md) covers
 the integrated tree; the original feature run references above remain unchanged.
